@@ -1,0 +1,615 @@
+/* style.css - Estilos para o Projeto Wayne Enterprises To-Do List */
+
+/* Reset e configurações básicas */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --wayne-blue: #0c2d4d;
+    --wayne-yellow: #ffc107;
+    --wayne-gray: #1e3a5f;
+    --wayne-light: #2c4f7c;
+    --dark-bg: #0a192f;
+    --card-bg: #112240;
+    --text-light: #e6f1ff;
+    --text-muted: #8892b0;
+    --success: #4CAF50;
+    --danger: #f44336;
+    --warning: #ff9800;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Header e Logo */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--wayne-light);
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-icon {
+    color: var(--wayne-yellow);
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.3));
+}
+
+.logo-text h1 {
+    font-size: 1.8rem;
+    color: var(--wayne-yellow);
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+}
+
+.logo-text p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Seletor de persistência */
+.persistence-selector {
+    display: flex;
+    gap: 10px;
+    background-color: var(--card-bg);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--wayne-light);
+}
+
+.persistence-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--wayne-gray);
+    color: var(--text-light);
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.persistence-btn.active {
+    background-color: var(--wayne-yellow);
+    color: var(--wayne-blue);
+}
+
+.persistence-btn:hover:not(.active) {
+    background-color: var(--wayne-light);
+    transform: translateY(-2px);
+}
+
+/* Layout principal */
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        grid-template-columns: 1fr;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* Cards */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-top: 4px solid var(--wayne-yellow);
+    transition: var(--transition);
+}
+
+.card:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+.card h2 {
+    color: var(--wayne-yellow);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+}
+
+.card h2 i {
+    font-size: 1.2rem;
+}
+
+/* Input group para adicionar tarefas */
+.input-group {
+    display: flex;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 8px 0 0 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-size: 1rem;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--wayne-yellow);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-group button {
+    padding: 14px 25px;
+    background-color: var(--wayne-yellow);
+    color: var(--wayne-blue);
+    border: none;
+    border-radius: 0 8px 8px 0;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.input-group button:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
+/* Botões de filtro */
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    background-color: var(--wayne-gray);
+    color: var(--text-light);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+.filter-btn.active {
+    background-color: var(--wayne-yellow);
+    color: var(--wayne-blue);
+    font-weight: 600;
+}
+
+.filter-btn:hover:not(.active) {
+    background-color: var(--wayne-light);
+    transform: translateY(-2px);
+}
+
+/* Estatísticas */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item {
+    text-align: center;
+    flex: 1;
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--wayne-yellow);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Lista de tarefas */
+#taskList {
+    list-style-type: none;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#taskList::-webkit-scrollbar {
+    width: 8px;
+}
+
+#taskList::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb {
+    background: var(--wayne-light);
+    border-radius: 10px;
+}
+
+#taskList::-webkit-scrollbar-thumb:hover {
+    background: var(--wayne-yellow);
+}
+
+/* Itens da tarefa */
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: var(--transition);
+    border-left: 4px solid var(--wayne-light);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.task-item:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.task-item.completed {
+    opacity: 0.8;
+    border-left-color: var(--success);
+}
+
+.task-checkbox {
+    width: 22px;
+    height: 22px;
+    margin-right: 15px;
+    cursor: pointer;
+    accent-color: var(--wayne-yellow);
+}
+
+.task-text {
+    flex: 1;
+    font-size: 1rem;
+    word-break: break-word;
+    padding-right: 10px;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.task-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.task-btn.edit:hover {
+    color: var(--warning);
+    background-color: rgba(255, 152, 0, 0.1);
+    transform: rotate(15deg);
+}
+
+.task-btn.delete:hover {
+    color: var(--danger);
+    background-color: rgba(244, 67, 54, 0.1);
+    transform: scale(1.1);
+}
+
+/* Estado vazio */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: var(--wayne-light);
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Instruções */
+.instructions {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.instructions p {
+    margin-bottom: 10px;
+}
+
+.instructions ul {
+    padding-left: 20px;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--wayne-light);
+    line-height: 1.5;
+}
+
+footer p {
+    margin-bottom: 8px;
+}
+
+footer i {
+    color: var(--wayne-yellow);
+    margin-right: 5px;
+}
+
+/* Notificação */
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    background-color: var(--success);
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 1000;
+    max-width: 350px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.notification.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.notification.error {
+    background-color: var(--danger);
+}
+
+.notification.warning {
+    background-color: var(--warning);
+}
+
+.notification::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    font-size: 1.2rem;
+}
+
+.notification.success::before {
+    content: "\f00c";
+}
+
+.notification.error::before {
+    content: "\f071";
+}
+
+.notification.warning::before {
+    content: "\f06a";
+}
+
+/* Modal de edição */
+.edit-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    backdrop-filter: blur(5px);
+}
+
+.edit-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+    border-top: 4px solid var(--wayne-yellow);
+    transform: translateY(-20px);
+    transition: var(--transition);
+}
+
+.edit-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    color: var(--wayne-yellow);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.close-modal:hover {
+    color: var(--danger);
+    background-color: rgba(244, 67, 54, 0.1);
+    transform: rotate(90deg);
+}
+
+.modal-body input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+    font-size: 1rem;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    transition: var(--transition);
+}
+
+.modal-body input:focus {
+    outline: none;
+    border-color: var(--wayne-yellow);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.modal-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-btn.cancel {
+    background-color: var(--wayne-gray);
+    color: var(--text-light);
+}
+
+.modal-btn.save {
+    background-color: var(--wayne-yellow);
+    color: var(--wayne-blue);
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.modal-btn.cancel:hover {
+    background-color: var(--wayne-light);
+}
+
+.modal-btn.save:hover {
+    background-color: #e0a800;
+}

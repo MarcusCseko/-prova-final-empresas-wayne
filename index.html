@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayne Enterprises - To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦇</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-bat-symbol logo-icon"></i>
+                <div class="logo-text">
+                    <h1>Wayne Enterprises</h1>
+                    <p>Sistema de Gestão de Tarefas</p>
+                </div>
+            </div>
+            <div class="persistence-selector">
+                <button class="persistence-btn active" id="localStorageBtn">
+                    <i class="fas fa-desktop"></i> Local Storage
+                </button>
+                <button class="persistence-btn" id="apiBtn">
+                    <i class="fas fa-cloud"></i> API (Simulado)
+                </button>
+            </div>
+        </header>
+
+        <main class="app-container">
+            <section class="card">
+                <h2><i class="fas fa-plus-circle"></i> Adicionar Tarefa</h2>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Digite uma nova tarefa...">
+                    <button id="addTaskBtn">Adicionar</button>
+                </div>
+                
+                <div class="instructions">
+                    <p><strong>Instruções:</strong></p>
+                    <ul>
+                        <li>Digite uma tarefa e clique em "Adicionar" para incluí-la na lista</li>
+                        <li>Clique na caixa de seleção para marcar/desmarcar como concluída</li>
+                        <li>Use os botões de editar (✏️) e excluir (🗑️) para gerenciar tarefas</li>
+                        <li>Filtre as tarefas por status usando os botões de filtro</li>
+                        <li>Escolha entre salvar localmente ou em API (simulado)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2><i class="fas fa-tasks"></i> Lista de Tarefas</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="pending">Pendentes</button>
+                    <button class="filter-btn" data-filter="completed">Concluídas</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTasks">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="pendingTasks">0</div>
+                        <div class="stat-label">Pendentes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="completedTasks">0</div>
+                        <div class="stat-label">Concluídas</div>
+                    </div>
+                </div>
+                
+                <ul id="taskList">
+                    <!-- Tarefas serão adicionadas dinamicamente aqui -->
+                    <li class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Nenhuma tarefa encontrada</h3>
+                        <p>Adicione sua primeira tarefa usando o campo ao lado</p>
+                    </li>
+                </ul>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Wayne Enterprises Task Manager &copy; <span id="currentYear">2023</span> - Sistema de gestão de tarefas corporativo</p>
+            <p><i class="fas fa-info-circle"></i> Use Local Storage para persistência local ou API (simulada) para sincronização em nuvem</p>
+        </footer>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="edit-modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Editar Tarefa</h3>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="editTaskInput" placeholder="Digite o novo texto da tarefa...">
+                <div class="modal-actions">
+                    <button class="modal-btn cancel" id="cancelEdit">Cancelar</button>
+                    <button class="modal-btn save" id="saveEdit">Salvar Alterações</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
